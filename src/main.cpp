@@ -67,7 +67,7 @@ void setup() {
   */
   MQ135.setA(110.47);
   MQ135.setB(-2.862);
-  MQ135.setR0(10);
+  MQ135.setR0(3.86018237); // didapat dari hasil kalibrasi
   MQ135.init();
 
   Serial.println("MQ135 siap mengukur");
