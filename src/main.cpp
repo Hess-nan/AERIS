@@ -2,6 +2,7 @@
 #include <SensirionI2CSen5x.h>
 #include <MQUnifiedsensor.h>
 #include <Wire.h>
+#include <hitungISPU.h>
 
 // Konfigurasi sensor Sen54
 #define SDA_PIN 21
@@ -118,6 +119,16 @@ void loop() {
   // Menampilkan eCO2
   Serial.print("eCO2: ");
   Serial.print(eCO2);
+  Serial.println(" PPM");
+
+  // Menampilkan ISPU
+  Serial.print("ISPU: ");
+  Serial.println(hitungISPU(pm25));
+
+
+  // Menampilkan kategori ISPU
+  Serial.print("Kategori ISPU: ");
+  Serial.print( ispuFinal(hitungISPU(pm25)));
   Serial.println(" PPM");
 
   Serial.println("-------------------");
